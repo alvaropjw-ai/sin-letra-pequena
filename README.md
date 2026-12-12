@@ -1,62 +1,126 @@
-# Sin Letra Pequeña — Compra Inteligente (`comprainteligente.me`)
+<div align="center">
 
-**Enlace en vivo:** [https://comprainteligente.me](https://comprainteligente.me)
+# Sin Letra Pequeña — Compra Inteligente
 
-Plataforma web de educación financiera clara para Colombia, diseñada para traducir tasas, costos ocultos y decisiones cotidianas de dinero a cifras reales y accionables, sin tecnicismos confusos ni "letra pequeña".
+**Plataforma web de educación financiera clara para Colombia (`comprainteligente.me`)**
 
----
+Traduce tasas, costos ocultos y decisiones cotidianas de dinero a cifras reales, transparentes y accionables, sin tecnicismos confusos ni letra pequeña.
 
-## El problema que resuelve
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-comprainteligente.me-D95D39?style=for-the-badge&logo=vercel&logoColor=white)](https://comprainteligente.me)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=20232A)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 
-En Colombia, las ofertas de crédito, compras a cuotas y productos financieros suelen expresarse en tasas Efectivas Anuales (**E.A.**), mientras que el flujo de caja de las personas ocurre mes a mes (**M.V.**). A esto se suman decisiones complejas como priorizar pagos de múltiples deudas, evaluar si conviene importar un producto o comprarlo localmente, o entender el ingreso real entre prestación de servicios (OPS) y nómina.
+[Ir al sitio en vivo](https://comprainteligente.me) · [Instalación local](#instalación-y-ejecución-local) · [Arquitectura](#arquitectura-y-estructura-de-carpetas) · [Documentación (`docs/`)](#documentación-interna-en-docs)
 
-**Sin Letra Pequeña** centraliza herramientas matemáticas transparentes y pedagógicas:
-
-- **Calculadora de Crédito y Compras a Cuotas:** conversión exponencial real de **E.A. a M.V.** (`(1 + E.A.)^(1/12) - 1`), cálculo de cuota fija bajo sistema francés, intereses totales y comparación con referencias del mercado y tasa de usura.
-- **Simulador de Salida de Deudas (Avalancha vs. Bola de Nieve):** proyección mes a mes comparando la estrategia matemática de menor costo (**Avalancha**, mayor tasa primero) frente a la estrategia de impulso psicológico (**Bola de Nieve**, menor saldo primero), calculando meses e intereses ahorrados con abonos extra.
-- **Comparador Amazon USA vs. Colombia:** estimación del costo real puesto en Colombia frente al precio local, considerando TRM, envío, aranceles e IVA según umbrales aplicables.
-- **Suite complementaria de finanzas personales:** radiografía de gastos, comparador **OPS vs. Nómina**, simulador **Ahorrar vs. Pagar Deuda**, planificador de prestaciones para independientes, **Mi Plan** (escenarios guardados), **Blog educativo** y **Glosario financiero**.
-
----
-
-## Stack tecnológico
-
-- **Frontend:** React 19, TypeScript, Vite y Tailwind CSS v4.
-- **Backend y persistencia:** Supabase (Autenticación y PostgreSQL con Row Level Security — RLS), con respaldo automático en `localStorage` para uso sin registro.
-- **Analítica y privacidad:** Google Analytics 4 (`gtag.js` / `G-ZQQZ1CPQBY`) con eventos personalizados (`calculate_credit`, `calculate_debt`, `export_pdf`, `share_whatsapp`, `open_lsc`, `read_blog_post`) y control de preferencias de cookies integrado en la Política de Privacidad.
-- **SEO técnico:** metadatos dinámicos por ruta, etiquetas Open Graph y Twitter Cards, `robots.txt`, `sitemap.xml` y rutas limpias.
+</div>
 
 ---
 
-## Características destacadas
+## El problema financiero que resuelve
 
-- **Arquitectura modular y pura por dominio:** lógica financiera separada de la UI en módulos tipados como [`src/utils/finance.ts`](src/utils/finance.ts), [`src/utils/debtPayoff.ts`](src/utils/debtPayoff.ts), [`src/utils/amazonImportCalc.ts`](src/utils/amazonImportCalc.ts), [`src/utils/colombiaPayroll.ts`](src/utils/colombiaPayroll.ts), [`src/utils/budgetAnalyzer.ts`](src/utils/budgetAnalyzer.ts), [`src/utils/saveVsDebt.ts`](src/utils/saveVsDebt.ts) y [`src/utils/selfBenefits.ts`](src/utils/selfBenefits.ts).
-- **Soporte trilingüe (`ES | EN | PT`):** internacionalización completa en español, inglés y portugués (`src/i18n/`).
-- **Exportación a PDF:** generación de reportes listos para imprimir o guardar en PDF desde **Mi Plan** con estilos dedicados de impresión.
-- **Accesibilidad visual e infraestructura LSC:** widget de accesibilidad (tamaño de texto, alto contraste, fuente amigable para dislexia y espaciado) e infraestructura integrada para interpretación en **Lengua de Señas Colombiana (LSC)** mediante ventana flotante/acoplable (`LscInterpreterWindow`) conectada al glosario y artículos del blog.
+En Colombia, los créditos de consumo, tarjetas y compras a cuotas suelen promocionarse en tasas **Efectivas Anuales (E.A.)**, mientras que el presupuesto de las personas se administra mes a mes (**M.V.**). A esa brecha matemática se suman decisiones cotidianas de alto impacto: elegir qué deuda pagar primero, comparar un salario integral o de nómina frente a un contrato por prestación de servicios (**OPS**), evaluar si conviene ahorrar o abonar a capital, o calcular el costo real de importar desde Estados Unidos frente al comercio local.
+
+**Sin Letra Pequeña** convierte esas decisiones en simuladores transparentes con matemática financiera auditable, lenguaje claro y persistencia de escenarios para tomar decisiones informadas.
 
 ---
 
-## Instalación y ejecución local
+## Funcionalidades principales
+
+- **Calculadora de Crédito y Compras a Cuotas (`/`):** conversión exponencial real de **E.A. a M.V.** (`(1 + E.A.)^(1/12) - 1`), proyección de cuota fija bajo sistema francés, desglose de intereses totales y comparación frente a tasas referenciales de mercado y el límite de usura vigente en Colombia.
+- **Simulador de Salida de Deudas — Avalancha vs. Bola de Nieve (`/salir-de-deudas`):** proyección mes a mes para múltiples obligaciones comparando la ruta de menor costo financiero (**Avalancha**, mayor tasa primero) frente a la estrategia de impulso conductual (**Bola de Nieve**, menor saldo primero), calculando meses e intereses ahorrados con abonos extra.
+- **Comparador Amazon USA vs. Colombia (`/amazon-usa-vs-colombia`):** estimación del costo puesto en Colombia con TRM editable, reglas de envío e impuestos por tramos (`< $35 USD`, `$35–$200 USD` y `> $200 USD`) y comparación directa frente a tienda local de contado o financiada a cuotas.
+- **Suite de finanzas personales y laborales:**
+  - **OPS vs. Nómina (`/ops-vs-nomina`):** cálculo de PILA (IBC 40%, Salud, Pensión y ARL niveles I–V) y prestaciones sociales para comparar ofertas reales y encontrar equivalencia neta.
+  - **Radiografía de Gastos (`/radiografia-gastos`):** análisis 50/30/20 por categorías (Esenciales, Deudas y Estilo de Vida / Gastos Hormiga) con detección de excedente o déficit y proyección anual.
+  - **Ahorrar vs. Pagar Deuda (`/ahorrar-vs-deuda`):** comparación neta entre rendimientos compuestos (descontando retención referencial) e intereses evitados al abonar deuda.
+  - **Autoprestaciones para Independientes (`/autoprestaciones`):** planificación de bolsillos para prima propia, vacaciones pagas y reserva para meses sin contrato.
+- **Mi Plan, Blog y Glosario:** guardado de escenarios en la nube (Supabase) o en modo local (`localStorage`), exportación/impresión en **PDF**, compartir resúmenes por WhatsApp, guías educativas conectadas a cada herramienta y glosario financiero trilingüe (`ES | EN | PT`).
+
+---
+
+## Accesibilidad e Inclusión (LSC y W3C)
+
+El diseño e implementación priorizan la legibilidad y el acceso universal bajo criterios **WCAG / W3C**:
+
+- **Intérprete en Lengua de Señas Colombiana (LSC):** ventana flotante y acoplable ([`LscInterpreterWindow.tsx`](src/components/LscInterpreterWindow.tsx)) conectada al catálogo de videos ([`lscVideos.ts`](src/data/lscVideos.ts)) según la vista activa, término del glosario o artículo del blog.
+- **Widget de Accesibilidad Visual ([`AccessibilityWidget.tsx`](src/components/AccessibilityWidget.tsx)):** cambio de contraste (`standard`, `high-contrast`, `sepia`), escalado tipográfico (`100%`, `115%`, `130%`) y resaltado de enlaces con persistencia local.
+- **Lectura en Voz Alta ([`useSpeechReader.ts`](src/hooks/useSpeechReader.ts)):** síntesis de voz nativa (`window.speechSynthesis`) adaptada al idioma activo (`es`, `en`, `pt`).
+- **Paleta editorial de alta legibilidad:** sistema de contraste cálido con jerarquía visual clara, navegación accesible por teclado y soporte completo de impresión a PDF.
+
+---
+
+## Pila tecnológica
+
+| Capa | Tecnologías |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite y Tailwind CSS v4 (`@tailwindcss/vite`) |
+| **Iconografía** | Lucide React |
+| **Backend y Persistencia** | Supabase (Auth + PostgreSQL con Row Level Security) y respaldo automático en `localStorage` |
+| **Calidad y Tooling** | Oxlint (`npm run lint`) y compilación estricta TypeScript (`tsc -b`) |
+| **Analítica y SEO** | Google Analytics 4 (`gtag.js`), metadatos dinámicos por ruta, Open Graph, `robots.txt` y `sitemap.xml` |
+
+---
+
+## Arquitectura y Estructura de Carpetas
+
+La lógica matemática y regulatoria vive desacoplada de la capa de presentación mediante módulos puros y tipados en `src/utils/` y catálogos en `src/data/`:
+
+```text
+Sin-letra-pequena/
+├── docs/                       # Especificación técnica, ciclo Kaizen y documentación de estudio/LSC
+├── public/                     # Activos estáticos, robots.txt y sitemap.xml
+├── src/
+│   ├── components/             # Calculadoras, simuladores, navegación, widget WCAG e intérprete LSC
+│   ├── context/                # Proveedores globales de Autenticación (AuthContext) e Idioma/Moneda (LanguageContext)
+│   ├── data/                   # Tasas bancarias, topes regulatorios (SFC), blog, glosario y videos LSC
+│   ├── hooks/                  # Hooks reutilizables (síntesis de voz useSpeechReader)
+│   ├── i18n/                   # Diccionarios tipados ES / EN / PT (es.ts, en.ts, pt.ts, types.ts)
+│   ├── lib/                    # Inicialización segura del cliente Supabase
+│   ├── services/               # Servicios de datos con fallback local (ratesService)
+│   └── utils/                  # Motores financieros puros, enrutamiento y analítica
+├── .env.example                # Plantilla de variables de entorno públicas
+├── package.json                # Scripts y dependencias del proyecto
+└── README.md                   # Documentación principal del repositorio
+```
+
+### Detalle de carpetas clave
+
+- **`src/utils/`**: contiene los motores matemáticos independientes de React ([`finance.ts`](src/utils/finance.ts), [`debtPayoff.ts`](src/utils/debtPayoff.ts), [`amazonImportCalc.ts`](src/utils/amazonImportCalc.ts), [`colombiaPayroll.ts`](src/utils/colombiaPayroll.ts), [`budgetAnalyzer.ts`](src/utils/budgetAnalyzer.ts), [`saveVsDebt.ts`](src/utils/saveVsDebt.ts), [`selfBenefits.ts`](src/utils/selfBenefits.ts)), además de [`routing.ts`](src/utils/routing.ts) y [`analytics.ts`](src/utils/analytics.ts).
+- **`src/data/`**: centraliza [`bankRates.ts`](src/data/bankRates.ts), [`regulatoryRates.ts`](src/data/regulatoryRates.ts), [`blogPosts.ts`](src/data/blogPosts.ts), [`glossary.ts`](src/data/glossary.ts) y [`lscVideos.ts`](src/data/lscVideos.ts).
+- **`src/components/`**: agrupa las vistas y componentes interactivos como [`CreditCalculator.tsx`](src/components/CreditCalculator.tsx), [`DebtPayoffSimulator.tsx`](src/components/DebtPayoffSimulator.tsx), [`AmazonVsLocalCalculator.tsx`](src/components/AmazonVsLocalCalculator.tsx), [`OpsVsPayrollCalculator.tsx`](src/components/OpsVsPayrollCalculator.tsx), [`ExpenseRadiography.tsx`](src/components/ExpenseRadiography.tsx), [`SaveVsDebtSimulator.tsx`](src/components/SaveVsDebtSimulator.tsx), [`SelfBenefitsPlanner.tsx`](src/components/SelfBenefitsPlanner.tsx), [`MyPlanSection.tsx`](src/components/MyPlanSection.tsx), [`AccessibilityWidget.tsx`](src/components/AccessibilityWidget.tsx) y [`LscInterpreterWindow.tsx`](src/components/LscInterpreterWindow.tsx).
+- **`src/i18n/`**: sistema de internacionalización fuertemente tipado con soporte completo para español (`es.ts`), inglés (`en.ts`) y portugués (`pt.ts`) definido en [`types.ts`](src/i18n/types.ts).
+
+### Documentación interna en `docs/`
+
+- [Especificación Maestra del Sistema](docs/SPECIFICATION.md) — diseño visual, arquitectura de módulos, rutas limpias y reglas de negocio.
+- [Loop de Mejora Continua (Kaizen)](docs/KAIZEN_LOOP.md) — protocolo de medición, priorización mensual regulatoria y validación pre-despliegue.
+- [Guía de Estudio de Arquitectura (`.docx`)](docs/Guia_Estudio_Arquitectura_CompraInteligente.docx) — documento de estudio sobre la arquitectura del proyecto.
+- [Plan de Trabajo de Interpretación LSC (`.docx`)](docs/Plan_Trabajo_Interpretacion_LSC_CompraInteligente.docx) — hoja de ruta de accesibilidad e interpretación en Lengua de Señas Colombiana.
+
+---
+
+## Instalación y Ejecución Local
 
 ### Requisitos previos
 
-- Node.js 18 o superior
-- npm
+- **Node.js** 18 o superior
+- **npm**
 
 ### Pasos
 
-1. **Clona el repositorio e instala las dependencias:**
+1. **Clona el repositorio e instala dependencias:**
 
    ```bash
-   git clone <url-del-repositorio>
-   cd Sin-letra-pequena
+   git clone https://github.com/alvaropjw-ai/sin-letra-pequena.git
+   cd sin-letra-pequena
    npm install
    ```
 
-2. **Configura las variables de entorno (opcional):**
+2. **Configura las variables de entorno (opcional para modo local):**
 
-   La aplicación funciona de inmediato en modo local usando `localStorage`. Si deseas habilitar la sincronización de cuentas y escenarios con Supabase, copia `.env.example` a `.env` y completa tus credenciales públicas de proyecto:
+   La aplicación funciona de inmediato sin backend usando `localStorage`. Para habilitar la sincronización de cuentas y escenarios con Supabase, crea `.env` a partir de [`.env.example`](.env.example):
 
    ```bash
    cp .env.example .env
@@ -73,7 +137,7 @@ En Colombia, las ofertas de crédito, compras a cuotas y productos financieros s
    npm run dev
    ```
 
-4. **Comandos de verificación:**
+4. **Verificación de calidad y compilación de producción:**
 
    ```bash
    npm run lint
